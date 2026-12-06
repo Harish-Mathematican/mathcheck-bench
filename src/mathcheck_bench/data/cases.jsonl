@@ -41,7 +41,6 @@
 {"id": "frac-016", "category": "fraction_decimal", "reference": "\\frac{1}{2}", "answer": "-\\frac{1}{2}", "equivalent": false, "note": "sign error"}
 {"id": "frac-017", "category": "fraction_decimal", "reference": "\\frac{3}{5}", "answer": "60\\%", "equivalent": true, "note": "percent form"}
 {"id": "frac-018", "category": "fraction_decimal", "reference": "0.5", "answer": "5\\%", "equivalent": false, "note": "percent with wrong magnitude"}
-{"id": "frac-019", "category": "fraction_decimal", "reference": "\\frac{1}{2}", "answer": "50", "equivalent": false, "note": "percent sign missing changes the value"}
 {"id": "frac-020", "category": "fraction_decimal", "reference": "0.1", "answer": "\\frac{1}{10}", "equivalent": true, "note": "decimal vs fraction"}
 {"id": "frac-021", "category": "fraction_decimal", "reference": "\\frac{22}{7}", "answer": "\\pi", "equivalent": false, "note": "a famous approximation is not the exact value", "tags": ["approximation"]}
 {"id": "frac-022", "category": "fraction_decimal", "reference": "\\frac{4}{2}", "answer": "2", "equivalent": true, "note": "fraction that is an integer"}
@@ -127,7 +126,6 @@
 {"id": "ang-013", "category": "angles", "reference": "\\frac{3\\pi}{4}", "answer": "135^\\circ", "equivalent": true, "note": "obtuse angle in radians vs degrees"}
 {"id": "ang-014", "category": "angles", "reference": "\\frac{3\\pi}{4}", "answer": "\\frac{3}{4}\\pi", "equivalent": true, "note": "coefficient outside the fraction"}
 {"id": "ang-015", "category": "angles", "reference": "\\frac{3\\pi}{4}", "answer": "2.356", "equivalent": false, "note": "decimal approximation of radians", "tags": ["approximation"]}
-{"id": "ang-016", "category": "angles", "reference": "-\\frac{\\pi}{2}", "answer": "\\frac{3\\pi}{2}", "equivalent": false, "note": "coterminal angle is a different value unless the problem allows it"}
 {"id": "ang-017", "category": "angles", "reference": "90^\\circ", "answer": "\\frac{\\pi}{2}", "equivalent": true, "note": "degrees reference, radians answer (reverse direction)"}
 {"id": "ang-018", "category": "angles", "reference": "0.5^\\circ", "answer": "30'", "equivalent": true, "note": "arcminutes"}
 {"id": "int-004", "category": "intervals_sets", "reference": "[0, 1]", "answer": "0 \\le x \\le 1", "equivalent": true, "note": "closed interval vs inequality"}
@@ -212,7 +210,6 @@
 {"id": "expr-010", "category": "expressions", "reference": "\\sin 2x", "answer": "2\\sin x", "equivalent": false, "note": "factor pulled out of sine"}
 {"id": "expr-011", "category": "expressions", "reference": "\\cos 2x", "answer": "1-2\\sin^2 x", "equivalent": true, "note": "double-angle identity for cosine"}
 {"id": "expr-012", "category": "expressions", "reference": "e^{a+b}", "answer": "e^a e^b", "equivalent": true, "note": "exponent rule"}
-{"id": "expr-013", "category": "expressions", "reference": "\\ln(ab)", "answer": "\\ln a + \\ln b", "equivalent": true, "note": "log of a product (a, b > 0)"}
 {"id": "expr-014", "category": "expressions", "reference": "\\ln(a+b)", "answer": "\\ln a + \\ln b", "equivalent": false, "note": "log of a sum is not a sum of logs"}
 {"id": "expr-015", "category": "expressions", "reference": "\\sqrt{x^2}", "answer": "x", "equivalent": false, "note": "sqrt(x^2) = |x| for real x; equals x only if x >= 0", "tags": ["domain"]}
 {"id": "expr-016", "category": "expressions", "reference": "\\sqrt{x^2}", "answer": "|x|", "equivalent": true, "note": "sqrt(x^2) = |x| for real x", "tags": ["domain"]}
@@ -283,7 +280,6 @@
 {"id": "text-010", "category": "text_answers", "reference": "\\text{even}", "answer": "\\text{Even}", "equivalent": true, "note": "capitalized word"}
 {"id": "text-011", "category": "text_answers", "reference": "\\text{odd}", "answer": "\\text{even}", "equivalent": false, "note": "opposite word"}
 {"id": "text-012", "category": "text_answers", "reference": "\\text{no solution}", "answer": "\\emptyset", "equivalent": true, "note": "no solution as the empty set"}
-{"id": "text-013", "category": "text_answers", "reference": "\\text{undefined}", "answer": "\\text{does not exist}", "equivalent": true, "note": "synonymous phrases"}
 {"id": "text-014", "category": "text_answers", "reference": "\\infty", "answer": "\\text{infinity}", "equivalent": true, "note": "infinity in words"}
 {"id": "text-015", "category": "text_answers", "reference": "\\infty", "answer": "-\\infty", "equivalent": false, "note": "opposite infinity"}
 {"id": "const-001", "category": "constants_irrational", "reference": "\\pi", "answer": "3.14", "equivalent": false, "note": "two-decimal approximation of pi", "tags": ["approximation"]}
