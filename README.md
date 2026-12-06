@@ -31,6 +31,8 @@ Studies show checkers wrongly reject about 14% of correct answers
 
 ## Quick start
 
+`mathcheck-bench run --checker math-verify` prints a scorecard like this:
+
 ```
 == math-verify ==
 category                 correct  errors
