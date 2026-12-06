@@ -36,3 +36,17 @@ def test_string_normalize_basics():
 def test_cli_runs_builtin(capsys):
     assert main(["run", "--checker", "string-normalize"]) == 0
     assert "overall" in capsys.readouterr().out
+
+
+def test_false_accepts_and_rejects_are_split():
+    card = run(lambda ref, ans: ref == "1", cases=CASES)
+    assert [r.case.id for r in card.false_accepts] == ["b"]
+    assert card.false_rejects == []
+    card = run(lambda ref, ans: False, cases=CASES)
+    assert [r.case.id for r in card.false_rejects] == ["a", "c"]
+
+
+def test_cli_markdown(capsys):
+    assert main(["run", "--checker", "string-normalize", "--format", "markdown"]) == 0
+    out = capsys.readouterr().out
+    assert out.startswith("| Category |") and "**overall**" in out

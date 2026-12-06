@@ -22,10 +22,33 @@ Thanks for helping! The most valuable contribution is a new test case.
 - A unit on the answer is fine when the reference has none; a different unit with the same
   number is not.
 - Order does not matter for sets and lists of solutions; it does for tuples and coordinates.
+- Mixed numbers are read the way a person reads them: `2\frac{1}{2}` means 2.5.
+- Different angle units are fine when the value is the same (`\frac{\pi}{4}` = `45^\circ`);
+  a coterminal angle (`-\frac{\pi}{2}` vs `\frac{3\pi}{2}`) is a different answer.
+- Approximations of irrational or repeating values are not equivalent (`3.14` is not `\pi`).
+- A percent sign changes the value: `50` is not `\frac{1}{2}`, but `50\%` is.
+- If the reference includes a constant of integration, the answer must too (any letter is fine).
+- Skip cases a fair grader could reasonably mark either way; a test suite is only useful if its
+  labels are uncontroversial.
 - If you are unsure, say so in the pull request so we can discuss.
 
 Good cases come in pairs: a "should be equivalent" case and a nearby "should NOT be
 equivalent" case, so a checker cannot score well by saying yes to everything.
+
+## Categories and id prefixes
+
+| Category | Prefix | | Category | Prefix |
+|---|---|---|---|---|
+| fraction_decimal | frac | | expressions | expr |
+| latex_format | fmt | | equations_relations | eq |
+| whitespace_punct | ws | | complex_numbers | cplx |
+| units | unit | | matrices_vectors | mat |
+| angles | ang | | text_answers | text |
+| intervals_sets | int | | constants_irrational | const |
+| combinatorics | comb | | multiple_answers | multi |
+| large_numbers | big | | | |
+
+Want a new category? Open an issue first.
 
 ## Development
 

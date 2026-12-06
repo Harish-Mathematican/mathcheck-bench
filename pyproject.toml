@@ -4,18 +4,25 @@ build-backend = "hatchling.build"
 
 [project]
 name = "mathcheck-bench"
-version = "0.1.0.dev0"
+version = "0.1.0"
 description = "A labeled test suite and scorecard for math answer checkers used in LLM evaluation."
 readme = "README.md"
 license = "Apache-2.0"
 requires-python = ">=3.10"
 authors = [{ name = "Harish" }]
 dependencies = []
+keywords = ["llm", "evaluation", "math", "benchmark", "verifier", "latex"]
 classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Science/Research",
   "Programming Language :: Python :: 3",
   "Topic :: Scientific/Engineering :: Artificial Intelligence",
   "Topic :: Scientific/Engineering :: Mathematics",
 ]
+
+[project.urls]
+Homepage = "https://github.com/Harish-Mathematican/mathcheck-bench"
+Issues = "https://github.com/Harish-Mathematican/mathcheck-bench/issues"
 
 [project.optional-dependencies]
 math-verify = ["math-verify>=0.9"]
