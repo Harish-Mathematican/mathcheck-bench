@@ -1,0 +1,30 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mathcheck-bench"
+version = "0.1.0.dev0"
+description = "A labeled test suite and scorecard for math answer checkers used in LLM evaluation."
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.9"
+authors = [{ name = "Harish" }]
+dependencies = []
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+  "Topic :: Scientific/Engineering :: Mathematics",
+]
+
+[project.optional-dependencies]
+math-verify = ["math-verify>=0.9"]
+sympy = ["sympy>=1.13", "lark>=1.1"]
+all = ["math-verify>=0.9", "sympy>=1.13", "lark>=1.1"]
+dev = ["pytest>=8", "math-verify>=0.9", "sympy>=1.13", "lark>=1.1"]
+
+[project.scripts]
+mathcheck-bench = "mathcheck_bench.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mathcheck_bench"]
