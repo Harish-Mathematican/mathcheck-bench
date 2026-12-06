@@ -98,7 +98,7 @@ Math-Verify scored 74.5% strict accuracy on this 298-case challenge suite with d
 | string-normalize | math-verify | 10 | 138 | 6.1e-30 |
 | sympy-basic | math-verify | 3 | 117 | 4.3e-31 |
 
-*mathcheck-bench 0.2.0.dev0, Python 3.13.18, math-verify 0.9.0, sympy 1.14.0, lark 1.3.1, antlr4-python3-runtime 4.13.2, latex2sympy2_extended 1.11.0. Suite sha256 `8aef853c04a5`, 298 cases, 10.0s timeout per case.*
+*mathcheck-bench 0.2.0, Python 3.13.18, math-verify 0.9.0, sympy 1.14.0, lark 1.3.1, antlr4-python3-runtime 4.13.2, latex2sympy2_extended 1.11.0. Suite sha256 `8aef853c04a5`, 298 cases, 10.0s timeout per case.*
 
 ### Reading the metrics
 

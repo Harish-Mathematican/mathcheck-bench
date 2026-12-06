@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.2.0 (unreleased)
+## 0.2.0 (2026-12-06)
 
 - **Metrics**: coverage, sensitivity, specificity, false accept/reject rates, balanced accuracy,
   MCC, macro category accuracy and runtime. Crashes and timeouts are kept out of the confusion
