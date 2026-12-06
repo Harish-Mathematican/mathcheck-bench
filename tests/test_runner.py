@@ -49,4 +49,4 @@ def test_false_accepts_and_rejects_are_split():
 def test_cli_markdown(capsys):
     assert main(["run", "--checker", "string-normalize", "--format", "markdown"]) == 0
     out = capsys.readouterr().out
-    assert out.startswith("| Category |") and "**overall**" in out
+    assert "| Category |" in out and "Balanced accuracy" in out and "sha256" in out
