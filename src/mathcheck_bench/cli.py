@@ -42,12 +42,32 @@ def print_scorecard(card: Scorecard, show_failures: bool) -> None:
     print(f"coverage {_pct(m.coverage)} | sensitivity {_pct(m.sensitivity)} | specificity "
           f"{_pct(m.specificity)} | balanced acc {_pct(m.balanced_accuracy)} | MCC {_num(m.mcc)} | "
           f"{m.mean_ms:.1f} ms/case")
+    if any(r.case.variant_of for r in card.results):
+        rep = card.context_report()
+        fields = ", ".join(f"{k} {_pct(v)}" for k, v in rep["by_field"].items())
+        print(f"context: {rep['families']} families, all contexts right in "
+              f"{_pct(rep['family_accuracy'])} | variants {_pct(rep['variant_accuracy'])} | {fields}")
     if show_failures:
         for r in card.failures:
             kind = "false accept" if r.verdict else "false reject"
             print(f"  {kind:<13} {r.case.id}: {r.case.reference!r} vs {r.case.answer!r}")
         for r in card.errors:
             print(f"  {r.error_kind:<13} {r.case.id}: {r.error}")
+
+
+def context_markdown(cards: List[Scorecard]) -> str:
+    reps = [c.context_report() for c in cards]
+    fields = sorted({k for r in reps for k in r["by_field"]})
+    head = "| " + " | ".join(c.checker for c in cards) + " |"
+    out = ["**Context handling** (cases with variants; a context-blind checker cannot pass a family "
+           "whose labels differ)", "", "| Measure " + head, "|---|" + "---:|" * len(cards),
+           "| Families where every context is judged right | " +
+           " | ".join(_pct(r["family_accuracy"]) for r in reps) + " |",
+           "| Accuracy on variants | " + " | ".join(_pct(r["variant_accuracy"]) for r in reps) + " |"]
+    for f in fields:
+        out.append(f"| Variants that change `{f}` | " +
+                   " | ".join(_pct(r["by_field"].get(f)) for r in reps) + " |")
+    return "\n".join(out)
 
 
 def markdown_tables(cards: List[Scorecard], env: dict) -> str:
@@ -81,6 +101,9 @@ def markdown_tables(cards: List[Scorecard], env: dict) -> str:
             "| Metric " + head, "|---|" + "---:|" * len(cards)]
     out += [f"| {name} | " + " | ".join(vals) + " |" for name, vals in rows]
 
+    if any(r.case.variant_of for r in cards[0].results):
+        out += ["", context_markdown(cards)]
+
     if len(cards) > 1:
         out += ["", "**Paired comparison** (exact McNemar test on strict correctness)", "",
                 "| A | B | only A correct | only B correct | p-value |", "|---|---|---:|---:|---:|"]
@@ -103,8 +126,10 @@ def json_report(cards: List[Scorecard], env: dict) -> str:
             {
                 "name": c.checker,
                 "metrics": c.metrics.as_dict(),
+                "context": c.context_report(),
                 "results": [
-                    {"id": r.case.id, "equivalent": r.case.equivalent, "verdict": r.verdict,
+                    {"id": r.case.id, "variant_of": r.case.variant_of,
+                     "equivalent": r.case.equivalent, "verdict": r.verdict,
                      "error_kind": r.error_kind, "error": r.error, "seconds": round(r.seconds, 6)}
                     for r in c.results
                 ],
@@ -137,6 +162,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     p_run.add_argument("--cases", help="path to a JSONL file (default: bundled suite)")
     p_run.add_argument("--failures", action="store_true", help="list every wrong or no-verdict case")
     p_run.add_argument("--format", choices=["text", "markdown", "json"], default="text")
+    p_run.add_argument("--variants", action="store_true",
+                       help="also score each case's context variants and report context handling")
     p_run.add_argument("--timeout", type=float, default=10.0,
                        help="seconds per comparison before it counts as a timeout (0 = none)")
 
@@ -148,7 +175,7 @@ def main(argv: Optional[List[str]] = None) -> int:
     p_agree.add_argument("labels", help="JSONL with 'id' and 'equivalent' fields")
 
     args = parser.parse_args(argv)
-    cases = load_cases(getattr(args, "cases", None))
+    cases = load_cases(getattr(args, "cases", None), variants=getattr(args, "variants", False))
 
     if args.command == "blind":
         rng = random.Random(args.seed)

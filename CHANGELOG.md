@@ -1,5 +1,16 @@
 # Changelog
 
+## 0.3.0 (unreleased)
+
+- **Context-aware cases**: optional `context` (tolerance, domain, units, answer_type,
+  accept_coterminal) and `variants` that re-label a pair under another context.
+- `run --variants` scores variants and reports context handling: families judged right under
+  every context, and accuracy per context field.
+- Checkers may accept a third `context` argument; new built-in `math-verify-context` maps
+  `tolerance.decimal_places` onto Math-Verify's `float_rounding` and compares exactly otherwise.
+- 30 variants added; 3 context-dependent pairs return with explicit context
+  (`frac-029`, `ang-019`, `expr-026`).
+
 ## 0.2.0 (2026-12-06)
 
 - **Metrics**: coverage, sensitivity, specificity, false accept/reject rates, balanced accuracy,

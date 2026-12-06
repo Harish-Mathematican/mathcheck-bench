@@ -5,4 +5,4 @@ from .metrics import Metrics, compute_metrics, mcnemar
 from .runner import Result, Scorecard, run
 
 __all__ = ["Case", "load_cases", "Metrics", "compute_metrics", "mcnemar", "Result", "Scorecard", "run"]
-__version__ = "0.2.0"
+__version__ = "0.3.0.dev0"

@@ -1,6 +1,9 @@
-# Draft: context-aware cases (v0.3)
+# Context-aware cases (v0.3)
 
-Status: proposal for discussion. Nothing here is implemented yet.
+Status: **implemented in v0.3** (`src/mathcheck_bench/context.py`). The design notes below are
+kept for reference; where they differ from the code, the code wins. Differences from the draft:
+`units` takes `compare` / `ignore` / `require`, and `tolerance` holds exactly one of
+`decimal_places`, `relative` or `absolute`.
 
 ## Why
 
