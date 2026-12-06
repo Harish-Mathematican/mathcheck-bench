@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.3.0 (unreleased)
+## 0.3.0 (2026-12-06)
 
 - **Context-aware cases**: optional `context` (tolerance, domain, units, answer_type,
   accept_coterminal) and `variants` that re-label a pair under another context.
