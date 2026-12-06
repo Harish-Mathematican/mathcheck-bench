@@ -105,7 +105,7 @@ Math-Verify scored 74.4% strict accuracy on the 301 hand-curated cases with defa
 | sympy-basic | math-verify-context | 1 | 118 | 3.6e-34 |
 | math-verify | math-verify-context | 0 | 2 | 0.5 |
 
-*mathcheck-bench 0.3.0.dev0, Python 3.13.18, math-verify 0.9.0, sympy 1.14.0, lark 1.3.1, antlr4-python3-runtime 4.13.2, latex2sympy2_extended 1.11.0. Suite sha256 `de164bcef7bd`, 301 cases, 10.0s timeout per case.*
+*mathcheck-bench 0.3.0, Python 3.13.18, math-verify 0.9.0, sympy 1.14.0, lark 1.3.1, antlr4-python3-runtime 4.13.2, latex2sympy2_extended 1.11.0. Suite sha256 `de164bcef7bd`, 301 cases, 10.0s timeout per case.*
 <!-- scorecard:end -->
 
 ### Full suite (curated + generated)
