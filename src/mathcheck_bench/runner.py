@@ -39,6 +39,16 @@ class Scorecard:
         """Cases the checker answered, but answered wrong (crashes are listed separately)."""
         return [r for r in self.results if r.verdict is not None and not r.correct]
 
+    @property
+    def false_accepts(self) -> List[Result]:
+        """Said "equivalent" when the answer is wrong. The worse error for RL rewards."""
+        return [r for r in self.failures if r.verdict]
+
+    @property
+    def false_rejects(self) -> List[Result]:
+        """Said "not equivalent" to a correct answer, which deflates benchmark scores."""
+        return [r for r in self.failures if not r.verdict]
+
     def by_category(self) -> Dict[str, Dict[str, int]]:
         table: Dict[str, Dict[str, int]] = defaultdict(lambda: {"total": 0, "correct": 0, "errors": 0})
         for r in self.results:

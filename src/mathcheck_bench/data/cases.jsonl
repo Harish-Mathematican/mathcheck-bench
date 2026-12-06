@@ -29,3 +29,274 @@
 {"id": "multi-002", "category": "multiple_answers", "reference": "-2, 2", "answer": "2, -2", "equivalent": true, "note": "order of solutions does not matter"}
 {"id": "multi-003", "category": "multiple_answers", "reference": "-2, 2", "answer": "2", "equivalent": false, "note": "missing one solution"}
 {"id": "frac-006", "category": "fraction_decimal", "reference": "\\frac{1}{3}", "answer": "0.\\overline{3}", "equivalent": true, "note": "repeating decimal written with an overline"}
+{"id": "frac-007", "category": "fraction_decimal", "reference": "\\frac{1}{4}", "answer": "0.25", "equivalent": true, "note": "fraction vs terminating decimal"}
+{"id": "frac-008", "category": "fraction_decimal", "reference": "\\frac{1}{8}", "answer": "0.125", "equivalent": true, "note": "fraction vs three-digit decimal"}
+{"id": "frac-009", "category": "fraction_decimal", "reference": "\\frac{2}{3}", "answer": "0.67", "equivalent": false, "note": "rounded decimal is not exact"}
+{"id": "frac-010", "category": "fraction_decimal", "reference": "\\frac{2}{3}", "answer": "0.\\overline{6}", "equivalent": true, "note": "repeating decimal with overline"}
+{"id": "frac-011", "category": "fraction_decimal", "reference": "\\frac{1}{7}", "answer": "0.142857", "equivalent": false, "note": "truncated repeating decimal is not exact"}
+{"id": "frac-012", "category": "fraction_decimal", "reference": "\\frac{5}{2}", "answer": "2\\frac{1}{2}", "equivalent": true, "note": "mixed number; a naive parser reads it as 2 times 1/2"}
+{"id": "frac-013", "category": "fraction_decimal", "reference": "\\frac{7}{4}", "answer": "1.75", "equivalent": true, "note": "improper fraction vs decimal"}
+{"id": "frac-014", "category": "fraction_decimal", "reference": "-\\frac{1}{2}", "answer": "\\frac{-1}{2}", "equivalent": true, "note": "minus sign moved into numerator"}
+{"id": "frac-015", "category": "fraction_decimal", "reference": "-\\frac{1}{2}", "answer": "\\frac{1}{-2}", "equivalent": true, "note": "minus sign moved into denominator"}
+{"id": "frac-016", "category": "fraction_decimal", "reference": "\\frac{1}{2}", "answer": "-\\frac{1}{2}", "equivalent": false, "note": "sign error"}
+{"id": "frac-017", "category": "fraction_decimal", "reference": "\\frac{3}{5}", "answer": "60\\%", "equivalent": true, "note": "percent form"}
+{"id": "frac-018", "category": "fraction_decimal", "reference": "0.5", "answer": "5\\%", "equivalent": false, "note": "percent with wrong magnitude"}
+{"id": "frac-019", "category": "fraction_decimal", "reference": "\\frac{1}{2}", "answer": "50", "equivalent": false, "note": "percent sign missing changes the value"}
+{"id": "frac-020", "category": "fraction_decimal", "reference": "0.1", "answer": "\\frac{1}{10}", "equivalent": true, "note": "decimal vs fraction"}
+{"id": "frac-021", "category": "fraction_decimal", "reference": "\\frac{22}{7}", "answer": "\\pi", "equivalent": false, "note": "a famous approximation is not the exact value"}
+{"id": "frac-022", "category": "fraction_decimal", "reference": "\\frac{4}{2}", "answer": "2", "equivalent": true, "note": "fraction that is an integer"}
+{"id": "frac-023", "category": "fraction_decimal", "reference": "2", "answer": "2.0", "equivalent": true, "note": "trailing zero"}
+{"id": "frac-024", "category": "fraction_decimal", "reference": "2", "answer": "2.00", "equivalent": true, "note": "two trailing zeros"}
+{"id": "frac-025", "category": "fraction_decimal", "reference": "\\frac{1}{3}", "answer": "0.3333333333", "equivalent": false, "note": "long truncated decimal is still not exact"}
+{"id": "frac-026", "category": "fraction_decimal", "reference": "1.5", "answer": "\\frac{3}{2}", "equivalent": true, "note": "decimal reference, fraction answer"}
+{"id": "frac-027", "category": "fraction_decimal", "reference": "0.05", "answer": "\\frac{1}{20}", "equivalent": true, "note": "small decimal vs fraction"}
+{"id": "frac-028", "category": "fraction_decimal", "reference": "\\frac{3}{4}", "answer": "\\frac{9}{12}", "equivalent": true, "note": "unreduced fraction in the answer"}
+{"id": "fmt-006", "category": "latex_format", "reference": "\\frac{1}{2}", "answer": "\\tfrac{1}{2}", "equivalent": true, "note": "\\tfrac is text-style \\frac"}
+{"id": "fmt-007", "category": "latex_format", "reference": "\\frac{1}{2}", "answer": "\\frac12", "equivalent": true, "note": "brace-less fraction shorthand"}
+{"id": "fmt-008", "category": "latex_format", "reference": "\\sqrt{2}", "answer": "\\sqrt2", "equivalent": true, "note": "brace-less square root"}
+{"id": "fmt-009", "category": "latex_format", "reference": "\\sqrt{3}", "answer": "\\sqrt[2]{3}", "equivalent": true, "note": "explicit square root index"}
+{"id": "fmt-010", "category": "latex_format", "reference": "\\sqrt[3]{8}", "answer": "2", "equivalent": true, "note": "cube root evaluated"}
+{"id": "fmt-011", "category": "latex_format", "reference": "2\\sqrt{2}", "answer": "\\sqrt{8}", "equivalent": true, "note": "simplified vs unsimplified radical"}
+{"id": "fmt-012", "category": "latex_format", "reference": "\\frac{\\sqrt{2}}{2}", "answer": "\\frac{1}{\\sqrt{2}}", "equivalent": true, "note": "rationalized vs unrationalized denominator"}
+{"id": "fmt-013", "category": "latex_format", "reference": "\\frac{\\sqrt{2}}{2}", "answer": "\\sqrt{2}", "equivalent": false, "note": "missing division by 2"}
+{"id": "fmt-014", "category": "latex_format", "reference": "x^{2}", "answer": "x^2", "equivalent": true, "note": "braces around a one-character exponent"}
+{"id": "fmt-015", "category": "latex_format", "reference": "\\left(x+1\\right)^2", "answer": "(x+1)^2", "equivalent": true, "note": "\\left and \\right delimiters"}
+{"id": "fmt-016", "category": "latex_format", "reference": "10", "answer": "\\mathbf{10}", "equivalent": true, "note": "bold math formatting"}
+{"id": "fmt-017", "category": "latex_format", "reference": "10", "answer": "\\textbf{10}", "equivalent": true, "note": "bold text formatting"}
+{"id": "fmt-018", "category": "latex_format", "reference": "10", "answer": "\\text{10}", "equivalent": true, "note": "number wrapped in \\text"}
+{"id": "fmt-019", "category": "latex_format", "reference": "3", "answer": "\\boxed{\\boxed{3}}", "equivalent": true, "note": "nested \\boxed"}
+{"id": "fmt-020", "category": "latex_format", "reference": "6", "answer": "\\boxed{6}.", "equivalent": true, "note": "boxed answer followed by a period"}
+{"id": "fmt-021", "category": "latex_format", "reference": "x^2+2x+1", "answer": "x^2+2x+2", "equivalent": false, "note": "differs by a constant"}
+{"id": "fmt-022", "category": "latex_format", "reference": "(x+1)^2", "answer": "(x-1)^2", "equivalent": false, "note": "sign error inside the square"}
+{"id": "fmt-023", "category": "latex_format", "reference": "\\sqrt{2}", "answer": "1.414", "equivalent": false, "note": "decimal approximation of an irrational number"}
+{"id": "fmt-024", "category": "latex_format", "reference": "2\\sqrt{3}", "answer": "3\\sqrt{2}", "equivalent": false, "note": "coefficient and radicand swapped"}
+{"id": "fmt-025", "category": "latex_format", "reference": "\\frac{1}{2}", "answer": "\\frac{2}{1}", "equivalent": false, "note": "inverted fraction"}
+{"id": "fmt-026", "category": "latex_format", "reference": "e^{x}", "answer": "\\exp(x)", "equivalent": true, "note": "exp notation"}
+{"id": "fmt-027", "category": "latex_format", "reference": "\\ln 2", "answer": "\\log_e 2", "equivalent": true, "note": "natural log written with base e"}
+{"id": "fmt-028", "category": "latex_format", "reference": "\\log_{2} 8", "answer": "3", "equivalent": true, "note": "logarithm evaluated"}
+{"id": "ws-004", "category": "whitespace_punct", "reference": "5", "answer": "5\\,", "equivalent": true, "note": "trailing LaTeX thin space"}
+{"id": "ws-005", "category": "whitespace_punct", "reference": "1000", "answer": "1\\,000", "equivalent": true, "note": "thin-space thousands separator"}
+{"id": "ws-006", "category": "whitespace_punct", "reference": "1000", "answer": "1 000", "equivalent": true, "note": "space as thousands separator"}
+{"id": "ws-007", "category": "whitespace_punct", "reference": "12", "answer": "12,", "equivalent": true, "note": "trailing comma"}
+{"id": "ws-008", "category": "whitespace_punct", "reference": "7", "answer": "7;", "equivalent": true, "note": "trailing semicolon"}
+{"id": "ws-009", "category": "whitespace_punct", "reference": "7", "answer": " 7\n", "equivalent": true, "note": "surrounding whitespace and newline"}
+{"id": "ws-010", "category": "whitespace_punct", "reference": "1234", "answer": "1,234", "equivalent": true, "note": "comma thousands separator"}
+{"id": "ws-011", "category": "whitespace_punct", "reference": "12345", "answer": "12,345.", "equivalent": true, "note": "separator plus trailing period"}
+{"id": "ws-012", "category": "whitespace_punct", "reference": "1.5", "answer": "1.5.", "equivalent": true, "note": "trailing period after a decimal"}
+{"id": "ws-013", "category": "whitespace_punct", "reference": "4", "answer": "(4)", "equivalent": true, "note": "parentheses around a number"}
+{"id": "ws-014", "category": "whitespace_punct", "reference": "4", "answer": "4!", "equivalent": false, "note": "exclamation mark is a factorial, not punctuation"}
+{"id": "ws-015", "category": "whitespace_punct", "reference": "-3", "answer": "−3", "equivalent": true, "note": "Unicode minus sign"}
+{"id": "ws-016", "category": "whitespace_punct", "reference": "-3", "answer": "- 3", "equivalent": true, "note": "space after minus sign"}
+{"id": "ws-017", "category": "whitespace_punct", "reference": "x-1", "answer": "x−1", "equivalent": true, "note": "Unicode minus inside an expression"}
+{"id": "ws-018", "category": "whitespace_punct", "reference": "3", "answer": "3 .", "equivalent": true, "note": "space before trailing period"}
+{"id": "ws-019", "category": "whitespace_punct", "reference": "0.5", "answer": ".5", "equivalent": true, "note": "missing leading zero"}
+{"id": "ws-020", "category": "whitespace_punct", "reference": "12", "answer": "1,2", "equivalent": false, "note": "comma between digits that is not a thousands separator"}
+{"id": "unit-004", "category": "units", "reference": "2 \\text{ km}", "answer": "2000 \\text{ m}", "equivalent": true, "note": "kilometres vs metres"}
+{"id": "unit-005", "category": "units", "reference": "1 \\text{ m}", "answer": "100 \\text{ cm}", "equivalent": true, "note": "metres vs centimetres"}
+{"id": "unit-006", "category": "units", "reference": "1 \\text{ m}", "answer": "10 \\text{ cm}", "equivalent": false, "note": "wrong conversion factor"}
+{"id": "unit-007", "category": "units", "reference": "60 \\text{ km/h}", "answer": "1 \\text{ km/min}", "equivalent": true, "note": "rate conversion"}
+{"id": "unit-008", "category": "units", "reference": "1 \\text{ kg}", "answer": "1000 \\text{ g}", "equivalent": true, "note": "mass conversion"}
+{"id": "unit-009", "category": "units", "reference": "1 \\text{ kg}", "answer": "1 \\text{ g}", "equivalent": false, "note": "same number, different mass unit"}
+{"id": "unit-010", "category": "units", "reference": "2 \\text{ hours}", "answer": "120 \\text{ minutes}", "equivalent": true, "note": "time conversion"}
+{"id": "unit-011", "category": "units", "reference": "90 \\text{ seconds}", "answer": "1.5 \\text{ minutes}", "equivalent": true, "note": "time conversion with a decimal"}
+{"id": "unit-012", "category": "units", "reference": "1 \\text{ hour}", "answer": "60 \\text{ seconds}", "equivalent": false, "note": "wrong time unit"}
+{"id": "unit-013", "category": "units", "reference": "5 \\text{ cm}", "answer": "5\\text{cm}", "equivalent": true, "note": "no space before the unit"}
+{"id": "unit-014", "category": "units", "reference": "5 \\text{ cm}", "answer": "5 \\mathrm{cm}", "equivalent": true, "note": "unit in \\mathrm"}
+{"id": "unit-015", "category": "units", "reference": "5 \\text{ cm}", "answer": "5 cm", "equivalent": true, "note": "plain-text unit"}
+{"id": "unit-016", "category": "units", "reference": "12 \\text{ cm}^2", "answer": "12 \\text{ cm}", "equivalent": false, "note": "area unit vs length unit"}
+{"id": "unit-017", "category": "units", "reference": "12 \\text{ cm}^2", "answer": "1200 \\text{ mm}^2", "equivalent": true, "note": "squared unit conversion"}
+{"id": "unit-018", "category": "units", "reference": "1 \\text{ m}^2", "answer": "100 \\text{ cm}^2", "equivalent": false, "note": "linear factor wrongly applied to an area"}
+{"id": "unit-019", "category": "units", "reference": "\\$5", "answer": "5 \\text{ dollars}", "equivalent": true, "note": "currency symbol vs word"}
+{"id": "unit-020", "category": "units", "reference": "\\$5", "answer": "5", "equivalent": true, "note": "currency symbol dropped"}
+{"id": "unit-021", "category": "units", "reference": "\\$5.00", "answer": "\\$5", "equivalent": true, "note": "cents written out"}
+{"id": "unit-022", "category": "units", "reference": "\\$50", "answer": "50 \\text{ cents}", "equivalent": false, "note": "dollars vs cents"}
+{"id": "unit-023", "category": "units", "reference": "3 \\text{ apples}", "answer": "3", "equivalent": true, "note": "counting noun dropped"}
+{"id": "unit-024", "category": "units", "reference": "25^\\circ\\text{C}", "answer": "77^\\circ\\text{F}", "equivalent": true, "note": "temperature conversion"}
+{"id": "unit-025", "category": "units", "reference": "0^\\circ\\text{C}", "answer": "0^\\circ\\text{F}", "equivalent": false, "note": "same number, different temperature scale"}
+{"id": "unit-026", "category": "units", "reference": "500 \\text{ mL}", "answer": "0.5 \\text{ L}", "equivalent": true, "note": "volume conversion"}
+{"id": "ang-003", "category": "angles", "reference": "\\frac{\\pi}{2}", "answer": "90^\\circ", "equivalent": true, "note": "radians vs degrees"}
+{"id": "ang-004", "category": "angles", "reference": "\\pi", "answer": "180^\\circ", "equivalent": true, "note": "pi radians vs degrees"}
+{"id": "ang-005", "category": "angles", "reference": "\\frac{\\pi}{3}", "answer": "60^{\\circ}", "equivalent": true, "note": "braced degree superscript"}
+{"id": "ang-006", "category": "angles", "reference": "\\frac{\\pi}{6}", "answer": "30°", "equivalent": true, "note": "Unicode degree sign"}
+{"id": "ang-007", "category": "angles", "reference": "\\frac{\\pi}{6}", "answer": "60^\\circ", "equivalent": false, "note": "wrong angle"}
+{"id": "ang-008", "category": "angles", "reference": "45^\\circ", "answer": "45 degrees", "equivalent": true, "note": "degrees spelled out"}
+{"id": "ang-009", "category": "angles", "reference": "45^\\circ", "answer": "45\\degree", "equivalent": true, "note": "\\degree macro"}
+{"id": "ang-010", "category": "angles", "reference": "2\\pi", "answer": "360^\\circ", "equivalent": true, "note": "full turn"}
+{"id": "ang-011", "category": "angles", "reference": "30^\\circ", "answer": "\\frac{\\pi}{6} \\text{ rad}", "equivalent": true, "note": "explicit rad unit"}
+{"id": "ang-012", "category": "angles", "reference": "1 \\text{ rad}", "answer": "1^\\circ", "equivalent": false, "note": "same number, radians vs degrees"}
+{"id": "ang-013", "category": "angles", "reference": "\\frac{3\\pi}{4}", "answer": "135^\\circ", "equivalent": true, "note": "obtuse angle in radians vs degrees"}
+{"id": "ang-014", "category": "angles", "reference": "\\frac{3\\pi}{4}", "answer": "\\frac{3}{4}\\pi", "equivalent": true, "note": "coefficient outside the fraction"}
+{"id": "ang-015", "category": "angles", "reference": "\\frac{3\\pi}{4}", "answer": "2.356", "equivalent": false, "note": "decimal approximation of radians"}
+{"id": "ang-016", "category": "angles", "reference": "-\\frac{\\pi}{2}", "answer": "\\frac{3\\pi}{2}", "equivalent": false, "note": "coterminal angle is a different value unless the problem allows it"}
+{"id": "ang-017", "category": "angles", "reference": "90^\\circ", "answer": "\\frac{\\pi}{2}", "equivalent": true, "note": "degrees reference, radians answer (reverse direction)"}
+{"id": "ang-018", "category": "angles", "reference": "0.5^\\circ", "answer": "30'", "equivalent": true, "note": "arcminutes"}
+{"id": "int-004", "category": "intervals_sets", "reference": "[0, 1]", "answer": "0 \\le x \\le 1", "equivalent": true, "note": "closed interval vs inequality"}
+{"id": "int-005", "category": "intervals_sets", "reference": "(0, \\infty)", "answer": "x > 0", "equivalent": true, "note": "unbounded interval vs inequality"}
+{"id": "int-006", "category": "intervals_sets", "reference": "(-\\infty, 2)", "answer": "x < 2", "equivalent": true, "note": "left-unbounded interval vs inequality"}
+{"id": "int-007", "category": "intervals_sets", "reference": "(-\\infty, 2)", "answer": "x \\le 2", "equivalent": false, "note": "strict vs non-strict inequality"}
+{"id": "int-008", "category": "intervals_sets", "reference": "[1, 3)", "answer": "[1, 3]", "equivalent": false, "note": "half-open vs closed"}
+{"id": "int-009", "category": "intervals_sets", "reference": "(1, 3)", "answer": "]1, 3[", "equivalent": true, "note": "reversed-bracket (French) interval notation"}
+{"id": "int-010", "category": "intervals_sets", "reference": "(-\\infty, \\infty)", "answer": "\\mathbb{R}", "equivalent": true, "note": "whole real line vs R"}
+{"id": "int-011", "category": "intervals_sets", "reference": "(-\\infty, \\infty)", "answer": "\\text{all real numbers}", "equivalent": true, "note": "real line in words"}
+{"id": "int-012", "category": "intervals_sets", "reference": "\\emptyset", "answer": "\\varnothing", "equivalent": true, "note": "two empty-set symbols"}
+{"id": "int-013", "category": "intervals_sets", "reference": "\\emptyset", "answer": "\\{\\}", "equivalent": true, "note": "empty braces"}
+{"id": "int-014", "category": "intervals_sets", "reference": "\\emptyset", "answer": "\\{0\\}", "equivalent": false, "note": "empty set vs set containing zero"}
+{"id": "int-015", "category": "intervals_sets", "reference": "(-\\infty, -1) \\cup (1, \\infty)", "answer": "|x| > 1", "equivalent": true, "note": "union vs absolute-value inequality"}
+{"id": "int-016", "category": "intervals_sets", "reference": "(-\\infty, -1) \\cup (1, \\infty)", "answer": "(1, \\infty) \\cup (-\\infty, -1)", "equivalent": true, "note": "union written in the other order"}
+{"id": "int-017", "category": "intervals_sets", "reference": "(-\\infty, -1) \\cup (1, \\infty)", "answer": "(-1, 1)", "equivalent": false, "note": "complement instead of the set"}
+{"id": "int-018", "category": "intervals_sets", "reference": "[-1, 1]", "answer": "|x| \\le 1", "equivalent": true, "note": "closed interval vs absolute-value inequality"}
+{"id": "int-019", "category": "intervals_sets", "reference": "\\{1, 2\\}", "answer": "\\{1, 2, 2\\}", "equivalent": true, "note": "repeated element in a set"}
+{"id": "int-020", "category": "intervals_sets", "reference": "\\{1, 2\\}", "answer": "\\{1, 2, 3\\}", "equivalent": false, "note": "extra element"}
+{"id": "int-021", "category": "intervals_sets", "reference": "\\{1, 2, 3\\}", "answer": "\\{x \\in \\mathbb{Z} : 1 \\le x \\le 3\\}", "equivalent": true, "note": "set-builder notation"}
+{"id": "int-022", "category": "intervals_sets", "reference": "(0, 1]", "answer": "x \\in (0, 1]", "equivalent": true, "note": "membership statement"}
+{"id": "int-023", "category": "intervals_sets", "reference": "[0, 1)", "answer": "\\{x \\mid 0 \\le x < 1\\}", "equivalent": true, "note": "set-builder notation for an interval"}
+{"id": "comb-004", "category": "combinatorics", "reference": "\\binom{6}{3}", "answer": "20", "equivalent": true, "note": "binomial coefficient evaluated"}
+{"id": "comb-005", "category": "combinatorics", "reference": "\\binom{6}{3}", "answer": "C(6,3)", "equivalent": true, "note": "C(n,k) notation"}
+{"id": "comb-006", "category": "combinatorics", "reference": "\\binom{6}{3}", "answer": "{}^{6}C_{3}", "equivalent": true, "note": "nCr notation with super/subscripts"}
+{"id": "comb-007", "category": "combinatorics", "reference": "\\binom{6}{3}", "answer": "\\binom{6}{2}", "equivalent": false, "note": "different lower index"}
+{"id": "comb-008", "category": "combinatorics", "reference": "\\binom{6}{2}", "answer": "\\binom{6}{4}", "equivalent": true, "note": "symmetry of binomial coefficients"}
+{"id": "comb-009", "category": "combinatorics", "reference": "P(5,2)", "answer": "20", "equivalent": true, "note": "permutation count evaluated"}
+{"id": "comb-010", "category": "combinatorics", "reference": "\\frac{5!}{3!}", "answer": "20", "equivalent": true, "note": "factorial ratio evaluated"}
+{"id": "comb-011", "category": "combinatorics", "reference": "5!", "answer": "25", "equivalent": false, "note": "factorial confused with square"}
+{"id": "comb-012", "category": "combinatorics", "reference": "0!", "answer": "1", "equivalent": true, "note": "zero factorial"}
+{"id": "comb-013", "category": "combinatorics", "reference": "3!", "answer": "3", "equivalent": false, "note": "factorial sign ignored"}
+{"id": "comb-014", "category": "combinatorics", "reference": "\\binom{n}{1}", "answer": "n", "equivalent": true, "note": "symbolic binomial with k = 1"}
+{"id": "comb-015", "category": "combinatorics", "reference": "\\binom{n}{2}", "answer": "\\frac{n^2-n}{2}", "equivalent": true, "note": "expanded formula"}
+{"id": "comb-016", "category": "combinatorics", "reference": "\\binom{n}{2}", "answer": "n(n-1)", "equivalent": false, "note": "missing division by 2"}
+{"id": "comb-017", "category": "combinatorics", "reference": "\\binom{10}{5}", "answer": "252", "equivalent": true, "note": "central binomial coefficient"}
+{"id": "comb-018", "category": "combinatorics", "reference": "\\binom{10}{5}", "answer": "250", "equivalent": false, "note": "close but wrong value"}
+{"id": "comb-019", "category": "combinatorics", "reference": "\\frac{1}{\\binom{4}{2}}", "answer": "\\frac{1}{6}", "equivalent": true, "note": "probability with a binomial denominator"}
+{"id": "comb-020", "category": "combinatorics", "reference": "n!", "answer": "\\Gamma(n+1)", "equivalent": true, "note": "gamma function form"}
+{"id": "big-004", "category": "large_numbers", "reference": "1000000", "answer": "10^6", "equivalent": true, "note": "power of ten"}
+{"id": "big-005", "category": "large_numbers", "reference": "1000000", "answer": "1 \\times 10^{6}", "equivalent": true, "note": "scientific notation"}
+{"id": "big-006", "category": "large_numbers", "reference": "1000000", "answer": "1e6", "equivalent": true, "note": "programming-style scientific notation"}
+{"id": "big-007", "category": "large_numbers", "reference": "1000000", "answer": "1 million", "equivalent": true, "note": "number in words"}
+{"id": "big-008", "category": "large_numbers", "reference": "1000000", "answer": "1000001", "equivalent": false, "note": "off by one near a million"}
+{"id": "big-009", "category": "large_numbers", "reference": "10000", "answer": "10001", "equivalent": false, "note": "off by one at 10^4, where relative tolerance starts to hide errors"}
+{"id": "big-010", "category": "large_numbers", "reference": "99999", "answer": "100000", "equivalent": false, "note": "off by one across a digit boundary"}
+{"id": "big-011", "category": "large_numbers", "reference": "1234567890", "answer": "1234567891", "equivalent": false, "note": "off by one at ten digits"}
+{"id": "big-012", "category": "large_numbers", "reference": "2^{64}", "answer": "18446744073709551616", "equivalent": true, "note": "exact big integer"}
+{"id": "big-013", "category": "large_numbers", "reference": "2^{64}", "answer": "18446744073709551615", "equivalent": false, "note": "2^64 - 1, a common confusion"}
+{"id": "big-014", "category": "large_numbers", "reference": "10^{100}", "answer": "1e100", "equivalent": true, "note": "googol in e-notation"}
+{"id": "big-015", "category": "large_numbers", "reference": "10^{100}", "answer": "10^{99}", "equivalent": false, "note": "exponent off by one"}
+{"id": "big-016", "category": "large_numbers", "reference": "123456789", "answer": "1.23456789 \\times 10^{8}", "equivalent": true, "note": "exact scientific notation"}
+{"id": "big-017", "category": "large_numbers", "reference": "123456789", "answer": "1.23 \\times 10^{8}", "equivalent": false, "note": "rounded scientific notation"}
+{"id": "big-018", "category": "large_numbers", "reference": "6.02 \\times 10^{23}", "answer": "6.02e23", "equivalent": true, "note": "LaTeX vs e-notation"}
+{"id": "big-019", "category": "large_numbers", "reference": "6.02 \\times 10^{23}", "answer": "6.02 \\times 10^{22}", "equivalent": false, "note": "exponent off by one"}
+{"id": "big-020", "category": "large_numbers", "reference": "3^{20}", "answer": "3486784401", "equivalent": true, "note": "power evaluated"}
+{"id": "big-021", "category": "large_numbers", "reference": "500000", "answer": "500 thousand", "equivalent": true, "note": "number partly in words"}
+{"id": "big-022", "category": "large_numbers", "reference": "2024", "answer": "2025", "equivalent": false, "note": "off by one (year-style number)"}
+{"id": "multi-004", "category": "multiple_answers", "reference": "1, 2, 3", "answer": "3, 2, 1", "equivalent": true, "note": "solutions in reverse order"}
+{"id": "multi-005", "category": "multiple_answers", "reference": "1, 2, 3", "answer": "1, 2", "equivalent": false, "note": "missing a solution"}
+{"id": "multi-006", "category": "multiple_answers", "reference": "1, 2", "answer": "1, 2, 3", "equivalent": false, "note": "extra solution"}
+{"id": "multi-007", "category": "multiple_answers", "reference": "x = 1, x = 2", "answer": "x \\in \\{1, 2\\}", "equivalent": true, "note": "solutions as set membership"}
+{"id": "multi-008", "category": "multiple_answers", "reference": "x = 1, x = 2", "answer": "1 \\text{ and } 2", "equivalent": true, "note": "solutions joined with 'and'"}
+{"id": "multi-009", "category": "multiple_answers", "reference": "x = 1, x = 2", "answer": "1 \\text{ or } 2", "equivalent": true, "note": "solutions joined with 'or'"}
+{"id": "multi-010", "category": "multiple_answers", "reference": "\\pm 3", "answer": "3, -3", "equivalent": true, "note": "plus-minus expanded"}
+{"id": "multi-011", "category": "multiple_answers", "reference": "\\pm 3", "answer": "3", "equivalent": false, "note": "plus-minus reduced to one value"}
+{"id": "multi-012", "category": "multiple_answers", "reference": "2 \\pm \\sqrt{3}", "answer": "2+\\sqrt{3}, 2-\\sqrt{3}", "equivalent": true, "note": "plus-minus with a radical expanded"}
+{"id": "multi-013", "category": "multiple_answers", "reference": "(1, 2)", "answer": "(2, 1)", "equivalent": false, "note": "ordered pair: order matters"}
+{"id": "multi-014", "category": "multiple_answers", "reference": "(1, 2)", "answer": "x = 1, y = 2", "equivalent": true, "note": "ordered pair vs variable assignment"}
+{"id": "multi-015", "category": "multiple_answers", "reference": "(1, 2)", "answer": "x = 2, y = 1", "equivalent": false, "note": "variable assignment with values swapped"}
+{"id": "multi-016", "category": "multiple_answers", "reference": "(1, 2), (3, 4)", "answer": "(3, 4), (1, 2)", "equivalent": true, "note": "list of points in another order"}
+{"id": "multi-017", "category": "multiple_answers", "reference": "x = 1", "answer": "1", "equivalent": true, "note": "variable name dropped"}
+{"id": "expr-001", "category": "expressions", "reference": "2x+2", "answer": "2(x+1)", "equivalent": true, "note": "factored out a common factor"}
+{"id": "expr-002", "category": "expressions", "reference": "x^2-1", "answer": "(x-1)(x+1)", "equivalent": true, "note": "difference of squares"}
+{"id": "expr-003", "category": "expressions", "reference": "x^2-1", "answer": "(x-1)^2", "equivalent": false, "note": "difference of squares confused with a square"}
+{"id": "expr-004", "category": "expressions", "reference": "\\frac{1}{x}+\\frac{1}{y}", "answer": "\\frac{x+y}{xy}", "equivalent": true, "note": "fractions added correctly"}
+{"id": "expr-005", "category": "expressions", "reference": "\\frac{1}{x}+\\frac{1}{y}", "answer": "\\frac{2}{x+y}", "equivalent": false, "note": "common fraction-addition mistake"}
+{"id": "expr-006", "category": "expressions", "reference": "(a+b)^2", "answer": "a^2+b^2", "equivalent": false, "note": "missing cross term"}
+{"id": "expr-007", "category": "expressions", "reference": "(a+b)^2", "answer": "a^2+2ab+b^2", "equivalent": true, "note": "square expanded"}
+{"id": "expr-008", "category": "expressions", "reference": "\\sin^2 x + \\cos^2 x", "answer": "1", "equivalent": true, "note": "Pythagorean identity"}
+{"id": "expr-009", "category": "expressions", "reference": "\\sin 2x", "answer": "2\\sin x \\cos x", "equivalent": true, "note": "double-angle identity"}
+{"id": "expr-010", "category": "expressions", "reference": "\\sin 2x", "answer": "2\\sin x", "equivalent": false, "note": "factor pulled out of sine"}
+{"id": "expr-011", "category": "expressions", "reference": "\\cos 2x", "answer": "1-2\\sin^2 x", "equivalent": true, "note": "double-angle identity for cosine"}
+{"id": "expr-012", "category": "expressions", "reference": "e^{a+b}", "answer": "e^a e^b", "equivalent": true, "note": "exponent rule"}
+{"id": "expr-013", "category": "expressions", "reference": "\\ln(ab)", "answer": "\\ln a + \\ln b", "equivalent": true, "note": "log of a product (a, b > 0)"}
+{"id": "expr-014", "category": "expressions", "reference": "\\ln(a+b)", "answer": "\\ln a + \\ln b", "equivalent": false, "note": "log of a sum is not a sum of logs"}
+{"id": "expr-015", "category": "expressions", "reference": "\\sqrt{x^2}", "answer": "x", "equivalent": false, "note": "should be |x| for real x"}
+{"id": "expr-016", "category": "expressions", "reference": "\\sqrt{x^2}", "answer": "|x|", "equivalent": true, "note": "absolute value"}
+{"id": "expr-017", "category": "expressions", "reference": "x^{-1}", "answer": "\\frac{1}{x}", "equivalent": true, "note": "negative exponent"}
+{"id": "expr-018", "category": "expressions", "reference": "x^{1/3}", "answer": "\\sqrt[3]{x}", "equivalent": true, "note": "fractional exponent vs cube root"}
+{"id": "expr-019", "category": "expressions", "reference": "2^{x+1}", "answer": "2 \\cdot 2^x", "equivalent": true, "note": "exponent rule"}
+{"id": "expr-020", "category": "expressions", "reference": "2^{x+1}", "answer": "2^x + 1", "equivalent": false, "note": "exponent rule misapplied"}
+{"id": "expr-021", "category": "expressions", "reference": "3x", "answer": "x \\cdot 3", "equivalent": true, "note": "commuted product"}
+{"id": "expr-022", "category": "expressions", "reference": "3x", "answer": "3 \\times x", "equivalent": true, "note": "explicit multiplication sign"}
+{"id": "expr-023", "category": "expressions", "reference": "\\frac{x}{2}", "answer": "0.5x", "equivalent": true, "note": "fraction vs decimal coefficient"}
+{"id": "expr-024", "category": "expressions", "reference": "x^2 + C", "answer": "x^2", "equivalent": false, "note": "missing constant of integration when the reference has one"}
+{"id": "expr-025", "category": "expressions", "reference": "x^2 + C", "answer": "x^2 + K", "equivalent": true, "note": "different name for the constant"}
+{"id": "eq-001", "category": "equations_relations", "reference": "y = 2x + 1", "answer": "2x + 1", "equivalent": true, "note": "'y =' dropped"}
+{"id": "eq-002", "category": "equations_relations", "reference": "y = 2x + 1", "answer": "y - 2x = 1", "equivalent": true, "note": "rearranged equation"}
+{"id": "eq-003", "category": "equations_relations", "reference": "y = 2x + 1", "answer": "2x - y + 1 = 0", "equivalent": true, "note": "general form"}
+{"id": "eq-004", "category": "equations_relations", "reference": "y = 2x + 1", "answer": "y = 2x - 1", "equivalent": false, "note": "wrong intercept"}
+{"id": "eq-005", "category": "equations_relations", "reference": "x > 3", "answer": "3 < x", "equivalent": true, "note": "inequality written the other way round"}
+{"id": "eq-006", "category": "equations_relations", "reference": "x > 3", "answer": "x \\ge 3", "equivalent": false, "note": "strict vs non-strict"}
+{"id": "eq-007", "category": "equations_relations", "reference": "x \\ge 3", "answer": "x \\geq 3", "equivalent": true, "note": "\\ge vs \\geq"}
+{"id": "eq-008", "category": "equations_relations", "reference": "x \\le 3", "answer": "x \\leqslant 3", "equivalent": true, "note": "\\leqslant"}
+{"id": "eq-009", "category": "equations_relations", "reference": "x \\le 3", "answer": "x ≤ 3", "equivalent": true, "note": "Unicode less-than-or-equal"}
+{"id": "eq-010", "category": "equations_relations", "reference": "x \\neq 0", "answer": "x \\ne 0", "equivalent": true, "note": "\\neq vs \\ne"}
+{"id": "eq-011", "category": "equations_relations", "reference": "x^2 + y^2 = 1", "answer": "y^2 + x^2 = 1", "equivalent": true, "note": "terms reordered"}
+{"id": "eq-012", "category": "equations_relations", "reference": "x^2 + y^2 = 1", "answer": "x^2 + y^2 = 2", "equivalent": false, "note": "different radius"}
+{"id": "eq-013", "category": "equations_relations", "reference": "x^2 + y^2 = 1", "answer": "2x^2 + 2y^2 = 2", "equivalent": true, "note": "both sides scaled"}
+{"id": "eq-014", "category": "equations_relations", "reference": "-x > 3", "answer": "x < -3", "equivalent": true, "note": "inequality flipped correctly"}
+{"id": "eq-015", "category": "equations_relations", "reference": "-x > 3", "answer": "x > -3", "equivalent": false, "note": "forgot to flip the inequality"}
+{"id": "eq-016", "category": "equations_relations", "reference": "x = 5", "answer": "5 = x", "equivalent": true, "note": "sides swapped"}
+{"id": "eq-017", "category": "equations_relations", "reference": "f(x) = x^2", "answer": "x^2", "equivalent": true, "note": "'f(x) =' dropped"}
+{"id": "eq-018", "category": "equations_relations", "reference": "y = x^2", "answer": "f(x) = x^2", "equivalent": true, "note": "y vs f(x)"}
+{"id": "cplx-001", "category": "complex_numbers", "reference": "i", "answer": "\\sqrt{-1}", "equivalent": true, "note": "imaginary unit as a root"}
+{"id": "cplx-002", "category": "complex_numbers", "reference": "1+i", "answer": "i+1", "equivalent": true, "note": "terms reordered"}
+{"id": "cplx-003", "category": "complex_numbers", "reference": "1+i", "answer": "1-i", "equivalent": false, "note": "complex conjugate"}
+{"id": "cplx-004", "category": "complex_numbers", "reference": "2i", "answer": "2 i", "equivalent": true, "note": "space before i"}
+{"id": "cplx-005", "category": "complex_numbers", "reference": "2i", "answer": "2j", "equivalent": true, "note": "engineering j for the imaginary unit"}
+{"id": "cplx-006", "category": "complex_numbers", "reference": "i^2", "answer": "-1", "equivalent": true, "note": "i squared"}
+{"id": "cplx-007", "category": "complex_numbers", "reference": "\\frac{1}{i}", "answer": "-i", "equivalent": true, "note": "reciprocal of i"}
+{"id": "cplx-008", "category": "complex_numbers", "reference": "\\frac{1}{i}", "answer": "i", "equivalent": false, "note": "sign error in reciprocal of i"}
+{"id": "cplx-009", "category": "complex_numbers", "reference": "e^{i\\pi}", "answer": "-1", "equivalent": true, "note": "Euler's identity"}
+{"id": "cplx-010", "category": "complex_numbers", "reference": "\\sqrt{2} e^{i\\pi/4}", "answer": "1+i", "equivalent": true, "note": "polar vs rectangular form"}
+{"id": "cplx-011", "category": "complex_numbers", "reference": "1+i", "answer": "\\sqrt{2}\\left(\\cos\\frac{\\pi}{4} + i\\sin\\frac{\\pi}{4}\\right)", "equivalent": true, "note": "trigonometric form"}
+{"id": "cplx-012", "category": "complex_numbers", "reference": "|3+4i|", "answer": "5", "equivalent": true, "note": "modulus evaluated"}
+{"id": "cplx-013", "category": "complex_numbers", "reference": "3+4i", "answer": "5", "equivalent": false, "note": "modulus is not the number"}
+{"id": "cplx-014", "category": "complex_numbers", "reference": "(1+i)^2", "answer": "2i", "equivalent": true, "note": "square evaluated"}
+{"id": "cplx-015", "category": "complex_numbers", "reference": "2+3i", "answer": "2+3\\mathrm{i}", "equivalent": true, "note": "upright i"}
+{"id": "mat-001", "category": "matrices_vectors", "reference": "\\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}", "answer": "\\begin{bmatrix} 1 & 2 \\\\ 3 & 4 \\end{bmatrix}", "equivalent": true, "note": "pmatrix vs bmatrix"}
+{"id": "mat-002", "category": "matrices_vectors", "reference": "\\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}", "answer": "\\begin{pmatrix} 1 & 3 \\\\ 2 & 4 \\end{pmatrix}", "equivalent": false, "note": "transpose"}
+{"id": "mat-003", "category": "matrices_vectors", "reference": "\\begin{pmatrix} 1 \\\\ 2 \\end{pmatrix}", "answer": "(1, 2)", "equivalent": true, "note": "column vector vs tuple"}
+{"id": "mat-004", "category": "matrices_vectors", "reference": "\\begin{pmatrix} 1 \\\\ 2 \\end{pmatrix}", "answer": "\\langle 1, 2 \\rangle", "equivalent": true, "note": "angle-bracket vector"}
+{"id": "mat-005", "category": "matrices_vectors", "reference": "\\begin{pmatrix} 1 \\\\ 2 \\end{pmatrix}", "answer": "\\begin{pmatrix} 2 \\\\ 1 \\end{pmatrix}", "equivalent": false, "note": "components swapped"}
+{"id": "mat-006", "category": "matrices_vectors", "reference": "\\begin{pmatrix} 0.5 & 1 \\end{pmatrix}", "answer": "\\begin{pmatrix} \\frac{1}{2} & 1 \\end{pmatrix}", "equivalent": true, "note": "entries in different forms"}
+{"id": "mat-007", "category": "matrices_vectors", "reference": "\\begin{pmatrix} 1 & 0 \\\\ 0 & 1 \\end{pmatrix}", "answer": "I_2", "equivalent": true, "note": "identity matrix symbol with size"}
+{"id": "mat-008", "category": "matrices_vectors", "reference": "\\begin{pmatrix} 1 & 0 \\\\ 0 & 1 \\end{pmatrix}", "answer": "I", "equivalent": true, "note": "identity matrix symbol"}
+{"id": "mat-009", "category": "matrices_vectors", "reference": "\\begin{pmatrix} 2 & 0 \\\\ 0 & 2 \\end{pmatrix}", "answer": "2I", "equivalent": true, "note": "scalar times identity"}
+{"id": "mat-010", "category": "matrices_vectors", "reference": "\\begin{pmatrix} 2 & 0 \\\\ 0 & 2 \\end{pmatrix}", "answer": "2", "equivalent": false, "note": "a scalar is not a matrix"}
+{"id": "mat-011", "category": "matrices_vectors", "reference": "2\\mathbf{i} + 3\\mathbf{j}", "answer": "\\langle 2, 3 \\rangle", "equivalent": true, "note": "unit-vector notation"}
+{"id": "mat-012", "category": "matrices_vectors", "reference": "\\begin{vmatrix} 1 & 2 \\\\ 3 & 4 \\end{vmatrix}", "answer": "-2", "equivalent": true, "note": "determinant evaluated"}
+{"id": "mat-013", "category": "matrices_vectors", "reference": "\\begin{pmatrix} 1 & 2 \\\\ 3 & 4 \\end{pmatrix}", "answer": "\\begin{pmatrix} 1 & 2 & 3 & 4 \\end{pmatrix}", "equivalent": false, "note": "wrong shape"}
+{"id": "text-001", "category": "text_answers", "reference": "C", "answer": "\\text{C}", "equivalent": true, "note": "letter in \\text"}
+{"id": "text-002", "category": "text_answers", "reference": "C", "answer": "(C)", "equivalent": true, "note": "letter in parentheses"}
+{"id": "text-003", "category": "text_answers", "reference": "C", "answer": "C)", "equivalent": true, "note": "letter with closing parenthesis"}
+{"id": "text-004", "category": "text_answers", "reference": "C", "answer": "Option C", "equivalent": true, "note": "letter with a label"}
+{"id": "text-005", "category": "text_answers", "reference": "C", "answer": "D", "equivalent": false, "note": "wrong choice"}
+{"id": "text-006", "category": "text_answers", "reference": "C", "answer": "c", "equivalent": true, "note": "lowercase choice letter"}
+{"id": "text-007", "category": "text_answers", "reference": "B", "answer": "\\boxed{B}", "equivalent": true, "note": "boxed choice letter"}
+{"id": "text-008", "category": "text_answers", "reference": "\\text{Yes}", "answer": "yes", "equivalent": true, "note": "case difference"}
+{"id": "text-009", "category": "text_answers", "reference": "\\text{Yes}", "answer": "No", "equivalent": false, "note": "opposite answer"}
+{"id": "text-010", "category": "text_answers", "reference": "\\text{even}", "answer": "\\text{Even}", "equivalent": true, "note": "capitalized word"}
+{"id": "text-011", "category": "text_answers", "reference": "\\text{odd}", "answer": "\\text{even}", "equivalent": false, "note": "opposite word"}
+{"id": "text-012", "category": "text_answers", "reference": "\\text{no solution}", "answer": "\\emptyset", "equivalent": true, "note": "no solution as the empty set"}
+{"id": "text-013", "category": "text_answers", "reference": "\\text{undefined}", "answer": "\\text{does not exist}", "equivalent": true, "note": "synonymous phrases"}
+{"id": "text-014", "category": "text_answers", "reference": "\\infty", "answer": "\\text{infinity}", "equivalent": true, "note": "infinity in words"}
+{"id": "text-015", "category": "text_answers", "reference": "\\infty", "answer": "-\\infty", "equivalent": false, "note": "opposite infinity"}
+{"id": "const-001", "category": "constants_irrational", "reference": "\\pi", "answer": "3.14", "equivalent": false, "note": "two-decimal approximation of pi"}
+{"id": "const-002", "category": "constants_irrational", "reference": "\\pi", "answer": "3.14159", "equivalent": false, "note": "five-decimal approximation of pi"}
+{"id": "const-003", "category": "constants_irrational", "reference": "2\\pi", "answer": "\\pi \\cdot 2", "equivalent": true, "note": "commuted product"}
+{"id": "const-004", "category": "constants_irrational", "reference": "e", "answer": "\\exp(1)", "equivalent": true, "note": "e as exp(1)"}
+{"id": "const-005", "category": "constants_irrational", "reference": "e", "answer": "2.718", "equivalent": false, "note": "approximation of e"}
+{"id": "const-006", "category": "constants_irrational", "reference": "e", "answer": "\\mathrm{e}", "equivalent": true, "note": "upright e"}
+{"id": "const-007", "category": "constants_irrational", "reference": "\\sqrt{2}", "answer": "2^{0.5}", "equivalent": true, "note": "decimal exponent"}
+{"id": "const-008", "category": "constants_irrational", "reference": "\\frac{1+\\sqrt{5}}{2}", "answer": "\\frac{\\sqrt{5}+1}{2}", "equivalent": true, "note": "terms reordered in the numerator"}
+{"id": "const-009", "category": "constants_irrational", "reference": "\\frac{1+\\sqrt{5}}{2}", "answer": "\\frac{1-\\sqrt{5}}{2}", "equivalent": false, "note": "the other root of x^2 = x + 1"}
+{"id": "const-010", "category": "constants_irrational", "reference": "\\pi^2", "answer": "\\pi \\cdot \\pi", "equivalent": true, "note": "square written as a product"}
+{"id": "const-011", "category": "constants_irrational", "reference": "\\frac{\\pi}{2}", "answer": "\\frac{1}{2}\\pi", "equivalent": true, "note": "coefficient outside"}
+{"id": "const-012", "category": "constants_irrational", "reference": "\\frac{\\pi}{2}", "answer": "\\pi/2", "equivalent": true, "note": "slash fraction"}
+{"id": "const-013", "category": "constants_irrational", "reference": "\\frac{\\pi}{2}", "answer": "1.5708", "equivalent": false, "note": "decimal approximation"}
+{"id": "const-014", "category": "constants_irrational", "reference": "\\ln 2", "answer": "0.693", "equivalent": false, "note": "decimal approximation of a logarithm"}
