@@ -16,6 +16,23 @@ Thanks for helping! The most valuable contribution is a new test case.
 4. Run `pytest` and `mathcheck-bench run --checker all --failures`.
 5. Open a pull request. Mention which checkers get your case wrong.
 
+## Adding context and variants
+
+When a label depends on an assumption, say so instead of picking one silently:
+
+```json
+{"id": "expr-015", ..., "equivalent": false,
+ "variants": [{"context": {"domain": {"x": "nonnegative"}}, "equivalent": true,
+               "note": "sqrt(x^2) = x when x >= 0"}]}
+```
+
+- `context` on the case itself states non-default assumptions for the base label.
+- Each variant changes one or more context fields and gives the label under them.
+- Fields and allowed values are listed in `src/mathcheck_bench/context.py`; the loader rejects
+  anything else.
+- Prefer variants that **flip** the label: those are the ones that tell context-aware checkers
+  apart from context-blind ones.
+
 ## Labeling rules
 
 - Judge as a fair human grader would, given only the reference answer.

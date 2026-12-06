@@ -4,7 +4,7 @@
 [![tests](https://github.com/Harish-Mathematican/mathcheck-bench/actions/workflows/tests.yml/badge.svg)](https://github.com/Harish-Mathematican/mathcheck-bench/actions/workflows/tests.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 
-**A challenge suite for the checkers that grade LLM math answers.** 298 hand-labeled answer pairs,
+**A challenge suite for the checkers that grade LLM math answers.** 301 hand-labeled answer pairs plus 30 context variants,
 one command, a per-category scorecard that shows where your checker is wrong.
 
 ```bash
@@ -12,11 +12,12 @@ pip install "mathcheck-bench[all]"
 mathcheck-bench run --checker all
 ```
 
-| Checker (default settings) | Strict accuracy | Coverage | Balanced accuracy | False accepts | False rejects |
+| Checker | Strict accuracy | Coverage | Balanced accuracy | False accepts | False rejects |
 |---|---:|---:|---:|---:|---:|
-| [Math-Verify](https://github.com/huggingface/Math-Verify) 0.9.0 | **74.5%** | 100% | 79.4% | 8 | 68 |
+| [Math-Verify](https://github.com/huggingface/Math-Verify) 0.9.0, default settings | **74.4%** | 100% | 79.3% | 8 | 69 |
+| Math-Verify 0.9.0, configured from context | 75.1% | 100% | 80.5% | 6 | 69 |
 | SymPy 1.14 LaTeX parse + simplify | 36.2% | 46% | 84.6% | 0 | 29 |
-| String normalizer baseline | 31.5% | 100% | 52.8% | 0 | 204 |
+| String normalizer baseline | 31.9% | 100% | 52.8% | 0 | 205 |
 
 These numbers are measured on a **deliberately hard challenge suite**. They show *where* each
 checker breaks; they are not an estimate of its error rate on ordinary benchmark answers.
@@ -50,55 +51,60 @@ Add `--failures` to list every case a checker got wrong.
 
 ## Current scorecard
 
-Math-Verify scored 74.5% strict accuracy on this 298-case challenge suite with default settings.
+Math-Verify scored 74.4% strict accuracy on this 301-case challenge suite with default settings.
 
+<!-- scorecard:start -->
 **Strict accuracy by category** (no verdict counts as wrong)
 
-| Category | Cases | string-normalize | sympy-basic | math-verify |
-|---|---:|---:|---:|---:|
-| angles | 17 | 18% | 0% | 35% |
-| combinatorics | 20 | 25% | 70% | 85% |
-| complex_numbers | 15 | 27% | 33% | 33% |
-| constants_irrational | 14 | 43% | 29% | 93% |
-| equations_relations | 18 | 22% | 0% | 94% |
-| expressions | 24 | 33% | 75% | 96% |
-| fraction_decimal | 27 | 26% | 74% | 85% |
-| intervals_sets | 23 | 26% | 0% | 52% |
-| large_numbers | 22 | 45% | 73% | 73% |
-| latex_format | 28 | 29% | 64% | 96% |
-| matrices_vectors | 13 | 31% | 23% | 54% |
-| multiple_answers | 17 | 35% | 0% | 100% |
-| text_answers | 14 | 36% | 21% | 71% |
-| units | 26 | 35% | 0% | 42% |
-| whitespace_punct | 20 | 45% | 35% | 90% |
+| Category | Cases | string-normalize | sympy-basic | math-verify | math-verify-context |
+|---|---:|---:|---:|---:|---:|
+| angles | 18 | 22% | 0% | 39% | 39% |
+| combinatorics | 20 | 25% | 70% | 85% | 85% |
+| complex_numbers | 15 | 27% | 33% | 33% | 33% |
+| constants_irrational | 14 | 43% | 29% | 93% | 93% |
+| equations_relations | 18 | 22% | 0% | 94% | 94% |
+| expressions | 25 | 32% | 72% | 92% | 92% |
+| fraction_decimal | 28 | 29% | 75% | 86% | 93% |
+| intervals_sets | 23 | 26% | 0% | 52% | 52% |
+| large_numbers | 22 | 45% | 73% | 73% | 73% |
+| latex_format | 28 | 29% | 64% | 96% | 96% |
+| matrices_vectors | 13 | 31% | 23% | 54% | 54% |
+| multiple_answers | 17 | 35% | 0% | 100% | 100% |
+| text_answers | 14 | 36% | 21% | 71% | 71% |
+| units | 26 | 35% | 0% | 42% | 42% |
+| whitespace_punct | 20 | 45% | 35% | 90% | 90% |
 
 **Metrics** (rates other than strict accuracy use answered cases only)
 
-| Metric | string-normalize | sympy-basic | math-verify |
-|---|---:|---:|---:|
-| Strict accuracy | 31.5% | 36.2% | 74.5% |
-| Macro category accuracy | 31.7% | 33.2% | 73.4% |
-| Coverage (gave a verdict) | 100.0% | 46.0% | 100.0% |
-| Accuracy on answered cases | 31.5% | 78.8% | 74.5% |
-| Sensitivity (correct answers accepted) | 5.6% | 69.1% | 68.5% |
-| Specificity (wrong answers rejected) | 100.0% | 100.0% | 90.2% |
-| False accept rate | 0.0% | 0.0% | 9.8% |
-| False reject rate | 94.4% | 30.9% | 31.5% |
-| Balanced accuracy | 52.8% | 84.6% | 79.4% |
-| MCC | 0.126 | 0.643 | 0.525 |
-| False accepts / false rejects | 0 / 204 | 0 / 29 | 8 / 68 |
-| Crashes / timeouts | 0 / 0 | 161 / 0 | 0 / 0 |
-| Mean time per case | 0.0 ms | 34.5 ms | 7.8 ms |
+| Metric | string-normalize | sympy-basic | math-verify | math-verify-context |
+|---|---:|---:|---:|---:|
+| Strict accuracy | 31.9% | 36.2% | 74.4% | 75.1% |
+| Macro category accuracy | 32.1% | 33.0% | 73.4% | 73.9% |
+| Coverage (gave a verdict) | 100.0% | 45.8% | 100.0% | 100.0% |
+| Accuracy on answered cases | 31.9% | 79.0% | 74.4% | 75.1% |
+| Sensitivity (correct answers accepted) | 5.5% | 69.1% | 68.2% | 68.2% |
+| Specificity (wrong answers rejected) | 100.0% | 100.0% | 90.5% | 92.9% |
+| False accept rate | 0.0% | 0.0% | 9.5% | 7.1% |
+| False reject rate | 94.5% | 30.9% | 31.8% | 31.8% |
+| Balanced accuracy | 52.8% | 84.6% | 79.3% | 80.5% |
+| MCC | 0.127 | 0.646 | 0.527 | 0.548 |
+| False accepts / false rejects | 0 / 205 | 0 / 29 | 8 / 69 | 6 / 69 |
+| Crashes / timeouts | 0 / 0 | 163 / 0 | 0 / 0 | 0 / 0 |
+| Mean time per case | 0.0 ms | 41.5 ms | 9.2 ms | 5.8 ms |
 
 **Paired comparison** (exact McNemar test on strict correctness)
 
 | A | B | only A correct | only B correct | p-value |
 |---|---|---:|---:|---:|
-| string-normalize | sympy-basic | 45 | 59 | 0.2 |
+| string-normalize | sympy-basic | 46 | 59 | 0.24 |
 | string-normalize | math-verify | 10 | 138 | 6.1e-30 |
-| sympy-basic | math-verify | 3 | 117 | 4.3e-31 |
+| string-normalize | math-verify-context | 8 | 138 | 1e-31 |
+| sympy-basic | math-verify | 3 | 118 | 2.2e-31 |
+| sympy-basic | math-verify-context | 1 | 118 | 3.6e-34 |
+| math-verify | math-verify-context | 0 | 2 | 0.5 |
 
-*mathcheck-bench 0.2.0, Python 3.13.18, math-verify 0.9.0, sympy 1.14.0, lark 1.3.1, antlr4-python3-runtime 4.13.2, latex2sympy2_extended 1.11.0. Suite sha256 `8aef853c04a5`, 298 cases, 10.0s timeout per case.*
+*mathcheck-bench 0.3.0.dev0, Python 3.13.18, math-verify 0.9.0, sympy 1.14.0, lark 1.3.1, antlr4-python3-runtime 4.13.2, latex2sympy2_extended 1.11.0. Suite sha256 `0feb977812fe`, 301 cases, 10.0s timeout per case.*
+<!-- scorecard:end -->
 
 ### Reading the metrics
 
@@ -124,6 +130,33 @@ precise on what it can parse (MCC 0.64) but gives no verdict on 54% of cases.
   an RL reward. With default numeric tolerance it also accepts truncated decimals (`1/7` = `0.142857`).
 - **Common false rejects**: unit conversions (`3 hours` vs `180 minutes`), radians vs degrees,
   interval vs inequality, e-notation (`1e6`) and repeating decimals (`0.\overline{3}`).
+
+### Context-aware scoring
+
+Some answers are only right under an assumption: `1/3` vs `0.33` is wrong if an exact value is
+wanted and right to two decimal places; `\sqrt{x^2}` vs `x` is right only if `x \ge 0`. Cases can
+state their `context` (tolerance, variable domains, unit handling, answer type, coterminal angles),
+and `variants` re-label the same pair under a different context. Run them with `--variants`:
+
+<!-- context:start -->
+**Context handling** (cases with variants; a context-blind checker cannot pass a family whose labels differ)
+
+| Measure | string-normalize | sympy-basic | math-verify | math-verify-context |
+|---|---:|---:|---:|---:|
+| Families where every context is judged right | 0.0% | 0.0% | 3.4% | 41.4% |
+| Accuracy on variants | 26.7% | 6.7% | 46.7% | 76.7% |
+| Variants that change `accept_coterminal` | 0.0% | 0.0% | 0.0% | 0.0% |
+| Variants that change `answer_type` | 0.0% | 0.0% | 0.0% | 0.0% |
+| Variants that change `domain` | 66.7% | 33.3% | 33.3% | 33.3% |
+| Variants that change `tolerance` | 7.7% | 7.7% | 23.1% | 92.3% |
+| Variants that change `units` | 41.7% | 0.0% | 83.3% | 83.3% |
+<!-- context:end -->
+
+A checker that ignores context gives the same verdict for a case and its variant, so it can never
+pass a family whose labels differ. Math-Verify's high score on `units` variants reflects its design:
+it strips units, which is exactly right when units are meant to be ignored. A checker opts in to
+context by accepting a third argument: `check(reference, answer, context=None)`. See
+[`context.py`](src/mathcheck_bench/context.py) for every field.
 
 ### Reproducing these numbers
 
@@ -170,10 +203,16 @@ one JSON object per line:
 Answers are bare final answers (no surrounding solution text), written in LaTeX without `$`.
 Adapters add whatever wrapping their checker needs.
 
-Some cases carry optional `tags` that name the assumption their label depends on:
-`approximation` (rounded values count as wrong), `domain` (variables assumed real), and
-`unit-dropped` (a missing unit is accepted). v0.3 will turn these into explicit context fields;
-see the [draft schema](docs/schema-v0.3.md).
+Cases may also carry `context` (the assumptions the label depends on) and `variants`
+(the same pair re-labeled under another context):
+
+```json
+{"id": "frac-004", "reference": "\\frac{1}{3}", "answer": "0.33", "equivalent": false, ...,
+ "variants": [{"context": {"tolerance": {"decimal_places": 2}}, "equivalent": true}]}
+```
+
+Optional `tags` (`approximation`, `domain`, `unit-dropped`) mark cases whose label rests on a
+default assumption.
 
 ## Contributing
 
