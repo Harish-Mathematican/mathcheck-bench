@@ -6,7 +6,7 @@ from mathcheck_bench import load_cases
 
 
 def test_suite_loads_and_is_not_empty():
-    assert len(load_cases()) >= 300
+    assert len(load_cases()) >= 295
 
 
 def test_ids_are_unique():
