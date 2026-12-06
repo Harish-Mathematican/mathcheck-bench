@@ -8,7 +8,7 @@ version = "0.1.0.dev0"
 description = "A labeled test suite and scorecard for math answer checkers used in LLM evaluation."
 readme = "README.md"
 license = "Apache-2.0"
-requires-python = ">=3.9"
+requires-python = ">=3.10"
 authors = [{ name = "Harish" }]
 dependencies = []
 classifiers = [
