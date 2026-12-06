@@ -1,24 +1,35 @@
 # mathcheck-bench
 
-**How often does your math answer checker get it wrong?**
+[![PyPI](https://img.shields.io/pypi/v/mathcheck-bench)](https://pypi.org/project/mathcheck-bench/)
+[![tests](https://github.com/Harish-Mathematican/mathcheck-bench/actions/workflows/tests.yml/badge.svg)](https://github.com/Harish-Mathematican/mathcheck-bench/actions/workflows/tests.yml)
+[![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 
-When we evaluate or train LLMs on math, a *checker* decides whether the model's answer
-matches the reference (`1/2` vs `0.5`, `\binom{5}{2}` vs `10`, `(0,1]` vs `0 < x \le 1`).
-Benchmark scores are only as good as that checker, and studies show checkers wrongly reject
-about 14% of correct answers ([Huang et al.](https://arxiv.org/abs/2505.22203)) and disagree
-with each other by up to 41 points on identical inputs ([verifier audit](https://arxiv.org/abs/2609.01354)).
-
-`mathcheck-bench` is a small, hand-labeled suite of tricky answer pairs plus a one-command
-scorecard, so you can see **where** a checker fails before you trust its numbers.
-
-> Status: v0.1. Contributions of new cases are very welcome.
-
-## Quick start
+**A test suite for the checkers that grade LLM math answers.** 302 hand-labeled answer pairs,
+one command, a per-category scorecard that shows where your checker is wrong.
 
 ```bash
 pip install "mathcheck-bench[all]"
 mathcheck-bench run --checker all
 ```
+
+| Checker (default settings) | Accuracy | False accepts | False rejects | Crashed |
+|---|---:|---:|---:|---:|
+| [Math-Verify](https://github.com/huggingface/Math-Verify) 0.9 | **74.2%** | 8 | 70 | 0 |
+| SymPy LaTeX parse + simplify | 36.1% | 0 | 29 | 164 |
+| String normalizer baseline | 31.8% | 0 | 206 | 0 |
+
+Full per-category results are [below](#current-scorecard-302-cases-15-categories).
+
+## Why this exists
+
+When we evaluate or train LLMs on math, a *checker* decides whether the model's answer
+matches the reference (`1/2` vs `0.5`, `\binom{5}{2}` vs `10`, `(0,1]` vs `0 < x \le 1`).
+Benchmark scores are only as good as that checker, and RL training learns whatever it rewards.
+Studies show checkers wrongly reject about 14% of correct answers
+([Huang et al.](https://arxiv.org/abs/2505.22203)) and disagree with each other by up to
+41 points on identical inputs ([verifier audit](https://arxiv.org/abs/2609.01354)).
+
+## Quick start
 
 ```
 == math-verify ==
