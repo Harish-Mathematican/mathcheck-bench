@@ -10,6 +10,9 @@
   `tolerance.decimal_places` onto Math-Verify's `float_rounding` and compares exactly otherwise.
 - 30 variants added; 3 context-dependent pairs return with explicit context
   (`frac-029`, `ang-019`, `expr-026`).
+- **775 generated cases** (exactly computed labels, plus variants) via
+  `scripts/generate_cases.py`; suite is now 1,076 cases. New `source` field and `--source` filter;
+  README headline stays on the 301 curated cases.
 
 ## 0.2.0 (2026-12-06)
 

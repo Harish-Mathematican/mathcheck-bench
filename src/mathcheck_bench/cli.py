@@ -164,6 +164,8 @@ def main(argv: Optional[List[str]] = None) -> int:
     p_run.add_argument("--format", choices=["text", "markdown", "json"], default="text")
     p_run.add_argument("--variants", action="store_true",
                        help="also score each case's context variants and report context handling")
+    p_run.add_argument("--source", choices=["all", "curated", "generated"], default="all",
+                       help="score only hand-written (curated) or template (generated) cases")
     p_run.add_argument("--timeout", type=float, default=10.0,
                        help="seconds per comparison before it counts as a timeout (0 = none)")
 
@@ -176,6 +178,10 @@ def main(argv: Optional[List[str]] = None) -> int:
 
     args = parser.parse_args(argv)
     cases = load_cases(getattr(args, "cases", None), variants=getattr(args, "variants", False))
+
+    src = getattr(args, "source", "all")
+    if src != "all":
+        cases = [c for c in cases if (c.source == "curated") == (src == "curated")]
 
     if args.command == "blind":
         rng = random.Random(args.seed)

@@ -4,7 +4,7 @@
 [![tests](https://github.com/Harish-Mathematican/mathcheck-bench/actions/workflows/tests.yml/badge.svg)](https://github.com/Harish-Mathematican/mathcheck-bench/actions/workflows/tests.yml)
 [![License: Apache-2.0](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE)
 
-**A challenge suite for the checkers that grade LLM math answers.** 301 hand-labeled answer pairs plus 30 context variants,
+**A challenge suite for the checkers that grade LLM math answers.** 1,076 labeled answer pairs (301 hand-curated, 775 generated with exactly computed labels) plus 122 context variants,
 one command, a per-category scorecard that shows where your checker is wrong.
 
 ```bash
@@ -19,7 +19,8 @@ mathcheck-bench run --checker all
 | SymPy 1.14 LaTeX parse + simplify | 36.2% | 46% | 84.6% | 0 | 29 |
 | String normalizer baseline | 31.9% | 100% | 52.8% | 0 | 205 |
 
-These numbers are measured on a **deliberately hard challenge suite**. They show *where* each
+Headline numbers use the **301 hand-curated cases**; the full-suite numbers are [below](#full-suite-curated--generated).
+They are measured on a **deliberately hard challenge suite**. They show *where* each
 checker breaks; they are not an estimate of its error rate on ordinary benchmark answers.
 Full results, metric definitions and the exact environment are [below](#current-scorecard).
 
@@ -51,7 +52,8 @@ Add `--failures` to list every case a checker got wrong.
 
 ## Current scorecard
 
-Math-Verify scored 74.4% strict accuracy on this 301-case challenge suite with default settings.
+Math-Verify scored 74.4% strict accuracy on the 301 hand-curated cases with default settings
+(`mathcheck-bench run --checker all --source curated --format markdown`).
 
 <!-- scorecard:start -->
 **Strict accuracy by category** (no verdict counts as wrong)
@@ -90,7 +92,7 @@ Math-Verify scored 74.4% strict accuracy on this 301-case challenge suite with d
 | MCC | 0.127 | 0.646 | 0.527 | 0.548 |
 | False accepts / false rejects | 0 / 205 | 0 / 29 | 8 / 69 | 6 / 69 |
 | Crashes / timeouts | 0 / 0 | 163 / 0 | 0 / 0 | 0 / 0 |
-| Mean time per case | 0.0 ms | 41.5 ms | 9.2 ms | 5.8 ms |
+| Mean time per case | 0.0 ms | 39.3 ms | 9.6 ms | 5.4 ms |
 
 **Paired comparison** (exact McNemar test on strict correctness)
 
@@ -103,8 +105,27 @@ Math-Verify scored 74.4% strict accuracy on this 301-case challenge suite with d
 | sympy-basic | math-verify-context | 1 | 118 | 3.6e-34 |
 | math-verify | math-verify-context | 0 | 2 | 0.5 |
 
-*mathcheck-bench 0.3.0.dev0, Python 3.13.18, math-verify 0.9.0, sympy 1.14.0, lark 1.3.1, antlr4-python3-runtime 4.13.2, latex2sympy2_extended 1.11.0. Suite sha256 `0feb977812fe`, 301 cases, 10.0s timeout per case.*
+*mathcheck-bench 0.3.0.dev0, Python 3.13.18, math-verify 0.9.0, sympy 1.14.0, lark 1.3.1, antlr4-python3-runtime 4.13.2, latex2sympy2_extended 1.11.0. Suite sha256 `de164bcef7bd`, 301 cases, 10.0s timeout per case.*
 <!-- scorecard:end -->
+
+### Full suite (curated + generated)
+
+775 more cases come from templates in [`scripts/generate_cases.py`](scripts/generate_cases.py):
+fraction/decimal/percent conversions, unit conversions, degree/radian pairs, large numbers with
+separators and off-by-one or transposed digits, binomials and factorials, interval vs inequality,
+complex products, matrices and determinants, factored quadratics, rearranged lines, and roots.
+Their labels are **computed exactly** (rational arithmetic, not judgment), and each true pair comes
+with a near-miss false pair. They are marked `"source": "generated:<family>"`.
+
+| Measure (Math-Verify 0.9.0, default) | Curated (301) | Generated (775) | All (1,076) |
+|---|---:|---:|---:|
+| Strict accuracy | 74.4% | 86.2% | 82.9% |
+| Balanced accuracy | 79.3% | 85.4% | 83.5% |
+| False accepts | 8 | 24 | 32 |
+| False rejects | 69 | 83 | 152 |
+
+Generated cases are more regular, so checkers score higher on them; the curated set stays the
+headline. Use `--source curated|generated|all` to choose.
 
 ### Reading the metrics
 
