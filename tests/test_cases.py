@@ -40,3 +40,22 @@ def test_ids_match_category_prefix():
     for c in load_cases():
         prefixes.setdefault(c.category, set()).add(c.id.rsplit("-", 1)[0])
     assert all(len(p) == 1 for p in prefixes.values()), prefixes
+
+
+def test_sources_are_labeled():
+    cases = load_cases()
+    gen = [c for c in cases if c.source.startswith("generated:")]
+    cur = [c for c in cases if c.source == "curated"]
+    assert len(gen) + len(cur) == len(cases)
+    assert len(cur) >= 295 and len(gen) > 0
+
+
+def test_generated_cases_are_balanced_per_category():
+    # Positive and near-miss negative templates live in sibling families, so check per category.
+    by_cat = {}
+    for c in load_cases():
+        if c.source.startswith("generated:"):
+            by_cat.setdefault(c.category, []).append(c.equivalent)
+    for cat, labels in by_cat.items():
+        share = sum(labels) / len(labels)
+        assert 0.2 <= share <= 0.8, f"{cat}: {share:.0%} positive"

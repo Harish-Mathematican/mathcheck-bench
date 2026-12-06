@@ -35,6 +35,7 @@ class Case:
     tags: Tuple[str, ...] = ()
     context: Dict[str, Any] = field(default_factory=resolve, compare=False, hash=False)
     variant_of: Optional[str] = None
+    source: str = "curated"  # "curated" (hand-written) or "generated:<family>"
 
     @property
     def family(self) -> str:
@@ -71,7 +72,11 @@ def load_cases(path: Optional[Union[str, Path]] = None, variants: bool = False) 
             raise ValueError(f"{where}unknown tags {sorted(unknown)}")
         base_ctx = row.get("context", {})
         validate_context(base_ctx, where)
-        base = Case(**{f: row[f] for f in REQUIRED_FIELDS}, tags=tags, context=resolve(base_ctx))
+        source = row.get("source", "curated")
+        if source != "curated" and not source.startswith("generated:"):
+            raise ValueError(f"{where}source must be 'curated' or 'generated:<family>'")
+        base = Case(**{f: row[f] for f in REQUIRED_FIELDS}, tags=tags, context=resolve(base_ctx),
+                    source=source)
         cases.append(base)
 
         for n, var in enumerate(row.get("variants", ()), start=1):
@@ -84,6 +89,6 @@ def load_cases(path: Optional[Union[str, Path]] = None, variants: bool = False) 
                     id=f"{base.id}~{n}", category=base.category, reference=base.reference,
                     answer=base.answer, equivalent=var["equivalent"],
                     note=var.get("note", base.note), tags=tags,
-                    context=resolve(base_ctx, var["context"]), variant_of=base.id,
+                    context=resolve(base_ctx, var["context"]), variant_of=base.id, source=source,
                 ))
     return cases

@@ -16,6 +16,12 @@ Thanks for helping! The most valuable contribution is a new test case.
 4. Run `pytest` and `mathcheck-bench run --checker all --failures`.
 5. Open a pull request. Mention which checkers get your case wrong.
 
+## Generated cases
+
+`scripts/generate_cases.py` builds template cases with exactly computed labels (fixed seed).
+Don't edit generated lines by hand; change the template and regenerate instead. New template
+families are welcome when each true pair comes with a realistic near-miss false pair.
+
 ## Adding context and variants
 
 When a label depends on an assumption, say so instead of picking one silently:
